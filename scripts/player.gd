@@ -101,6 +101,16 @@ func die() -> void:
 	await get_tree().create_timer(DEATH_DELAY).timeout
 	get_tree().reload_current_scene()
 
+## Launches the player upward (trampolines) and refills air moves.
+func bounce(strength: float) -> void:
+	if is_dead:
+		return
+	is_dashing = false
+	dash_timer.stop()
+	velocity.y = -strength
+	jumps_left = 1
+	can_dash = true
+
 func _apply_camera_limits(limits: Rect2i) -> void:
 	camera.limit_left = limits.position.x
 	camera.limit_top = limits.position.y
