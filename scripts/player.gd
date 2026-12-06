@@ -18,6 +18,7 @@ var fall_limit := DEFAULT_FALL_LIMIT
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var dash_timer: Timer = $DashTimer
+@onready var camera: Camera2D = $Camera2D
 
 func _ready() -> void:
 	up_direction = Vector2.UP                  # (0, -1)
@@ -28,6 +29,7 @@ func _ready() -> void:
 	var stage := owner as Stage
 	if stage:
 		fall_limit = stage.fall_limit
+		_apply_camera_limits(stage.camera_limits)
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -94,6 +96,13 @@ func die() -> void:
 	sprite.play("hit")
 	await get_tree().create_timer(DEATH_DELAY).timeout
 	get_tree().reload_current_scene()
+
+func _apply_camera_limits(limits: Rect2i) -> void:
+	camera.limit_left = limits.position.x
+	camera.limit_top = limits.position.y
+	camera.limit_right = limits.end.x
+	camera.limit_bottom = limits.end.y
+	camera.reset_smoothing()
 
 func _on_dash_timeout() -> void:
 	is_dashing = false

@@ -366,3 +366,7 @@ shape = SubResource("RectangleShape2D_mq8aq")
 [node name="DashTimer" type="Timer" parent="." unique_id=1296947131]
 wait_time = 0.18
 one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=70511732]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
