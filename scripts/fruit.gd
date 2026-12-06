@@ -10,6 +10,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		set_deferred("monitoring", false)
 		GameManager.collect_fruit()
+		AudioManager.play_sfx(&"fruit", 0.1)
 		sprite.play("collected")
 		await sprite.animation_finished
 		queue_free()

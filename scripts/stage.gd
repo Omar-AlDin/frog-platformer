@@ -8,3 +8,4 @@ extends Node2D
 
 func _ready() -> void:
 	GameManager.start_level(scene_file_path)
+	AudioManager.play_music(&"stage")

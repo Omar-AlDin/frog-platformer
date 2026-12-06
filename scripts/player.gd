@@ -59,15 +59,18 @@ func _physics_process(delta: float) -> void:
 		if grounded:
 			velocity.y = JUMP_VELOCITY
 			jumps_left = 1
+			AudioManager.play_sfx(&"jump", 0.05)
 		elif is_on_wall_only() and direction != 0:
 			velocity.y = JUMP_VELOCITY
 			velocity.x = get_wall_normal().x * WALL_JUMP_PUSH
 			jumps_left = 1
 			can_dash = true
 			sprite.flip_h = velocity.x < 0
+			AudioManager.play_sfx(&"wall_jump", 0.05)
 		elif jumps_left > 0:
 			velocity.y = JUMP_VELOCITY
 			jumps_left -= 1
+			AudioManager.play_sfx(&"double_jump", 0.05)
 
 	# Horizontal movement
 	if direction != 0:
@@ -83,6 +86,7 @@ func _physics_process(delta: float) -> void:
 		var facing := -1.0 if sprite.flip_h else 1.0
 		velocity = Vector2(facing * DASH_SPEED, 0)
 		dash_timer.start()
+		AudioManager.play_sfx(&"dash")
 
 	move_and_slide()
 	_update_animation(direction)
@@ -94,6 +98,7 @@ func die() -> void:
 		return
 	is_dead = true
 	GameManager.register_death()
+	AudioManager.play_sfx(&"hit")
 	is_dashing = false
 	dash_timer.stop()
 	velocity = Vector2.ZERO

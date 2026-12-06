@@ -30,6 +30,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	active = true
 	GameManager.set_checkpoint(_level_path(), respawn_position())
+	AudioManager.play_sfx(&"checkpoint")
 	sprite.play("flag_out")
 	await sprite.animation_finished
 	sprite.play("flag_idle")

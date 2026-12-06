@@ -16,6 +16,9 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 	back_button.pressed.connect(_show_main)
 	_build_level_buttons()
+	AudioManager.play_music(&"menu")
+	for button: Button in [play_button, levels_button, quit_button, back_button]:
+		button.pressed.connect(AudioManager.play_sfx.bind(&"click"))
 	_show_main()
 
 ## One button per entry in GameManager.STAGES, so new stages show up here.
@@ -28,6 +31,7 @@ func _build_level_buttons() -> void:
 		button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		button.custom_minimum_size = Vector2(38, 34)
 		button.focus_mode = Control.FOCUS_ALL
+		button.pressed.connect(AudioManager.play_sfx.bind(&"click"))
 		button.pressed.connect(GameManager.start_game.bind(i))
 		level_grid.add_child(button)
 
