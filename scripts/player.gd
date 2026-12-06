@@ -30,6 +30,9 @@ func _ready() -> void:
 	if stage:
 		fall_limit = stage.fall_limit
 		_apply_camera_limits(stage.camera_limits)
+		if GameManager.has_checkpoint(stage.scene_file_path):
+			global_position = GameManager.checkpoint_position
+			camera.reset_smoothing()
 
 func _physics_process(delta: float) -> void:
 	if is_dead:

@@ -21,10 +21,13 @@ var stage_fruit := 0
 var deaths := 0
 var run_time := 0.0
 var timing := false
+var checkpoint_level: String = ""
+var checkpoint_position := Vector2.ZERO
 
 func start_level(level_path: String) -> void:
 	if level_path != current_level:
 		current_level = level_path
+		clear_checkpoint()
 		level_changed.emit(current_level)
 	timing = true
 	stage_fruit = 0
@@ -55,6 +58,17 @@ func complete_level() -> void:
 func finish_run() -> void:
 	timing = false
 
+func set_checkpoint(level_path: String, position: Vector2) -> void:
+	checkpoint_level = level_path
+	checkpoint_position = position
+
+func has_checkpoint(level_path: String) -> bool:
+	return checkpoint_level == level_path and not level_path.is_empty()
+
+func clear_checkpoint() -> void:
+	checkpoint_level = ""
+	checkpoint_position = Vector2.ZERO
+
 func get_fruit_count() -> int:
 	return banked_fruit + stage_fruit
 
@@ -65,6 +79,7 @@ func reset() -> void:
 	deaths = 0
 	run_time = 0.0
 	timing = false
+	clear_checkpoint()
 	fruit_changed.emit(0)
 	deaths_changed.emit(0)
 
