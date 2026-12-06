@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c7a82wcicmqep" path="res://scenes/prefabs/fruit.tscn" id="5_1tge3"]
 [ext_resource type="PackedScene" uid="uid://cyjbgqduxb3dy" path="res://scenes/stages/stage_2.tscn" id="5_relhn"]
 [ext_resource type="PackedScene" uid="uid://cfhojvdy4bdwy" path="res://scenes/prefabs/spike.tscn" id="6_relhn"]
+[ext_resource type="PackedScene" uid="uid://curheyvtjb3mx" path="res://scenes/ui/hud.tscn" id="9_bjuw2"]
 
 [node name="Stage1" type="Node2D" unique_id=2121302286]
 script = ExtResource("1_relhn")
@@ -68,3 +69,5 @@ position = Vector2(512, 264)
 
 [node name="Spike4" parent="." unique_id=2119991177 instance=ExtResource("6_relhn")]
 position = Vector2(526, 264)
+
+[node name="HUD" parent="." unique_id=939598849 instance=ExtResource("9_bjuw2")]

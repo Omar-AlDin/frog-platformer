@@ -4,8 +4,15 @@ extends Control
 
 @onready var restart_button: Button = %RestartButton
 @onready var quit_button: Button = %QuitButton
+@onready var stats_label: Label = %Stats
 
 func _ready() -> void:
+	GameManager.finish_run()
+	stats_label.text = "Fruit %d   Deaths %d   Time %s" % [
+		GameManager.get_fruit_count(),
+		GameManager.deaths,
+		GameManager.format_time(GameManager.run_time),
+	]
 	restart_button.pressed.connect(_on_restart_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	restart_button.grab_focus()

@@ -12,11 +12,14 @@ var current_level: String = ""
 var banked_fruit := 0
 var stage_fruit := 0
 var deaths := 0
+var run_time := 0.0
+var timing := false
 
 func start_level(level_path: String) -> void:
 	if level_path != current_level:
 		current_level = level_path
 		level_changed.emit(current_level)
+	timing = true
 	stage_fruit = 0
 	fruit_changed.emit(get_fruit_count())
 
@@ -32,6 +35,10 @@ func complete_level() -> void:
 	banked_fruit += stage_fruit
 	stage_fruit = 0
 
+## Stops the run timer, e.g. when the win screen opens.
+func finish_run() -> void:
+	timing = false
+
 func get_fruit_count() -> int:
 	return banked_fruit + stage_fruit
 
@@ -40,5 +47,16 @@ func reset() -> void:
 	banked_fruit = 0
 	stage_fruit = 0
 	deaths = 0
+	run_time = 0.0
+	timing = false
 	fruit_changed.emit(0)
 	deaths_changed.emit(0)
+
+func _process(delta: float) -> void:
+	if timing:
+		run_time += delta
+
+## Formats seconds as m:ss.t
+static func format_time(seconds: float) -> String:
+	var minutes := floori(seconds / 60.0)
+	return "%d:%04.1f" % [minutes, seconds - minutes * 60]
