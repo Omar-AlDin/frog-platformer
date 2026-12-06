@@ -8,13 +8,16 @@ A 2D platformer built in **Godot 4.7** (GL Compatibility renderer, GDScript). Th
 project.godot          Engine config: 640x360 viewport, canvas_items stretch, input map
 assets/                Pixel Adventure art. DO NOT MODIFY (including *.import files)
 scripts/
-  player.gd            CharacterBody2D: run, double jump, wall slide/jump, dash
+  player.gd            Player (CharacterBody2D): run, double jump, wall slide/jump, dash, die(), Camera2D
   flag.gd              Area2D level exit; `@export var next_stage: PackedScene`
   fruit.gd             Area2D pickup; frees itself on contact
-  spike.gd             Area2D hazard; reloads the scene on contact
+  spike.gd             Area2D hazard; calls Player.die()
+  stage.gd             Stage root (class_name Stage): exported fall_limit, camera_limits
+  win.gd               You Win screen: Restart (first_stage path) and Quit
 scenes/
   prefabs/             player, flag, fruit, spike (one prefab per gameplay object)
-  stages/              stage_1 -> stage_2 -> stage_3, chained through Flag.next_stage
+  stages/              stage_1 -> stage_2 -> stage_3 -> ui/win, chained through Flag.next_stage
+  ui/win.tscn          You Win screen
 ```
 
 Stage scene layout (as of the first commit):
@@ -74,6 +77,17 @@ claude mcp add godot -e GODOT_PATH="<GODOT>" -- npx @coding-solo/godot-mcp
 
 The server only loads at the start of a session. After every change: run the project, read the debug output, and fix errors before moving on.
 
-## Known issues (audit of commit c00f31f)
+## Editing scenes from a script (no MCP)
 
-See the Step 0 report. In short: `main_scene` points at `player.tscn`; there is no Camera2D; stage_3's Flag has no `next_stage`; `player.gd` calls `print()` every frame; death is an instant reload with a hard-coded `y > 400`; the TileSet is duplicated in every stage; TileMap is deprecated; stage_2 and stage_3 roots are still named `Stage1`; collision checks use `body.name == "Player"`; all three stages have the same tile layout.
+Run scene-editing scripts in **editor mode** so UIDs are kept:
+
+```powershell
+& "<GODOT>" --headless -e --path . --script C:/abs/path/edit.gd --quit-after 600
+& "<GODOT>" --headless --path . --import   # refresh the UID cache afterwards
+```
+
+Without `-e`, `ResourceSaver.save()` drops every `uid="..."` from the saved `.tscn`. Load the scene with `instantiate(PackedScene.GEN_EDIT_STATE_MAIN)`, edit it, then `pack()` it back into the same loaded `PackedScene` and save. The exit code 255 and "RID leaked" lines on editor shutdown are harmless.
+
+## Known issues (remaining after Step 1)
+
+The TileSet is duplicated in every stage; TileMap is deprecated; stage_2 and stage_3 roots are still named `Stage1`; flag/fruit use `body.name == "Player"`; all three stages have the same tile layout; `Fruit5` and `Fruit7` overlap at (382, 311).
