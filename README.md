@@ -30,6 +30,14 @@ A small 2D platformer made in **Godot 4.7** (GDScript, GL Compatibility renderer
 & "C:\path\to\Godot_v4.7-stable_win64_console.exe" --path .
 ```
 
+## Tests
+
+Headless tests live in `tests/`. They play through every stage, the menus, death and respawn, checkpoints, the traps and the HUD:
+
+```powershell
+./tests/run_tests.ps1 -Godot "C:\path\to\Godot_v4.7-stable_win64_console.exe"
+```
+
 ## Project layout
 
 ```
@@ -39,6 +47,7 @@ scenes/ui/        main_menu, hud, win
 scripts/          one script per prefab/scene; autoloads game_manager.gd and audio_manager.gd
 resources/        terrain_tileset.tres (shared by every stage)
 audio/            optional sfx/ and music/ (empty, see audio/README.md)
+tests/            headless test scripts and run_tests.ps1
 assets/           Pixel Adventure art (unchanged)
 ```
 

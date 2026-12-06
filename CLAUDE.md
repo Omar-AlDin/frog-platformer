@@ -84,6 +84,17 @@ claude mcp add godot -e GODOT_PATH="<GODOT>" -- npx @coding-solo/godot-mcp
 
 The server only loads at the start of a session. After every change: run the project, read the debug output, and fix errors before moving on.
 
+## Tests
+
+`tests/test_*.gd` are headless SceneTree scripts that drive real scenes and print `PASS`/`FAIL` lines. Run all of them, and run the game once, after every change:
+
+```powershell
+./tests/run_tests.ps1 -Godot "<GODOT>"          # or set $env:GODOT
+./tests/run_tests.ps1 -Godot "<GODOT>" -Only test_traps
+```
+
+Test scripts must not reference `class_name` types such as `Stage` or `Player` directly: a `--script` file compiles before autoloads exist, so it fails with "Identifier not found: GameManager". Use `get_node`, `get()` and `get_script().get_global_name()` instead.
+
 ## Editing scenes from a script (no MCP)
 
 Run scene-editing scripts in **editor mode** so UIDs are kept:
