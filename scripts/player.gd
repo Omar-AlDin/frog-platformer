@@ -70,7 +70,6 @@ func _physics_process(delta: float) -> void:
 		dash_timer.start()
 
 	move_and_slide()
-	print(is_on_floor(), " | ", is_on_wall(), " | ", position.y, " | ", velocity.y)
 	_update_animation(direction)
 	if global_position.y > 400.0:
 		get_tree().call_deferred("reload_current_scene")
