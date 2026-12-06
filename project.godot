@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="frog-platformer"
-run/main_scene="uid://b7s7uum8aa6bh"
+run/main_scene="uid://bjgqnbs400x3u"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
