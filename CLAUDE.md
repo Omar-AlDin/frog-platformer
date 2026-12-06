@@ -5,26 +5,30 @@ A 2D platformer built in **Godot 4.7** (GL Compatibility renderer, GDScript). Th
 ## Project structure
 
 ```
-project.godot          Engine config: 640x360 viewport, canvas_items stretch, input map
-assets/                Pixel Adventure art. DO NOT MODIFY (including *.import files)
+project.godot          Engine config: 640x360 viewport, input map, autoloads; main scene = ui/main_menu
+assets/                Pixel Adventure art (CC0). DO NOT MODIFY (including *.import files)
 scripts/
-  player.gd            Player (CharacterBody2D): run, double jump, wall slide/jump, dash, die(), Camera2D
-  flag.gd              Area2D level exit; `@export var next_stage: PackedScene`
-  fruit.gd             Area2D pickup; frees itself on contact
-  spike.gd             Area2D hazard; calls Player.die()
-  stage.gd             Stage root (class_name Stage): exported fall_limit, camera_limits
-  win.gd               You Win screen: Restart (first_stage path) and Quit
-  game_manager.gd      Autoload GameManager: current_level, fruit (banked on stage clear), deaths
-resources/
-  terrain_tileset.tres Shared 16x16 terrain TileSet used by every stage
-scenes/
-  prefabs/             player, flag, fruit, spike (one prefab per gameplay object)
-  stages/              stage_1 -> stage_2 -> stage_3 -> ui/win, chained through Flag.next_stage
-  ui/win.tscn          You Win screen
+  player.gd            Player (CharacterBody2D): run, double jump, wall slide/jump, dash, die(), bounce(), Camera2D
+  stage.gd             Stage root (class_name Stage): fall_limit, camera_limits; registers with GameManager
+  flag.gd              Level exit; `@export var next_stage: PackedScene`
+  fruit.gd             Pickup; plays "collected" then frees
+  spike.gd, saw.gd     Hazards; call Player.die(). Saw can patrol (travel, seconds_one_way)
+  trampoline.gd        Calls Player.bounce() when landed on from above
+  moving_platform.gd   One-way AnimatableBody2D that patrols (travel, seconds_one_way)
+  mover.gd             Mover.ping_pong(): shared back-and-forth tween
+  checkpoint.gd        Sets the stage respawn point in GameManager
+  hud.gd, main_menu.gd, win.gd   UI scenes
+  game_manager.gd      Autoload GameManager: STAGES list, current level, fruit, deaths, run timer, checkpoint
+  audio_manager.gd     Autoload AudioManager: play_sfx(name), play_music(name); silent if file missing
+resources/terrain_tileset.tres   Shared terrain TileSet
+scenes/prefabs/        player, flag, fruit, spike, checkpoint, saw, trampoline, moving_platform
+scenes/stages/         stage_1 -> stage_2 -> stage_3 -> ui/win (Flag.next_stage)
+scenes/ui/             main_menu, hud, win
+audio/                 sfx/ and music/ drop-in folders (see audio/README.md)
 ```
 
 Stage scene layout:
-`StageN (Node2D, stage.gd)` > `Background (TextureRect, 640x360)`, `Terrain (TileMapLayer, shared TileSet)`, then `Player`, `Flag`, `Fruit*`, `Spike*` instances. The player is found through the `"player"` group, never by node name.
+`StageN (Node2D, stage.gd)` > `Background (TextureRect)`, `Terrain (TileMapLayer, shared TileSet)`, `Player`, `Flag`, `Fruit*`, `Spike*`, `HUD` (instanced). The player is found through the `"player"` group, never by node name. New stages must also be added to `GameManager.STAGES`.
 
 ## Input map (project.godot)
 
@@ -91,6 +95,6 @@ Run scene-editing scripts in **editor mode** so UIDs are kept:
 
 Without `-e`, `ResourceSaver.save()` drops every `uid="..."` from the saved `.tscn`. Load the scene with `instantiate(PackedScene.GEN_EDIT_STATE_MAIN)`, edit it, then `pack()` it back into the same loaded `PackedScene` and save. The exit code 255 and "RID leaked" lines on editor shutdown are harmless.
 
-## Known issues (remaining after Step 2)
+## Known issues
 
-All three stages have the same tile layout (stage_2 and stage_3 still need designing in the editor); `Fruit5` and `Fruit7` overlap at (382, 311).
+All three stages have the same tile layout and none use the new prefabs yet (checkpoint, saw, trampoline, moving platform) -- placing them is editor work. `Fruit5` and `Fruit7` overlap at (382, 311). No audio files and no enemy sprites ship with the pack.
