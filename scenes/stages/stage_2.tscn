@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cyjbgqduxb3dy"]
 
 [ext_resource type="Texture2D" uid="uid://cijpb77itda7g" path="res://assets/Background/Gray.png" id="1_dg2hc"]
+[ext_resource type="Script" uid="uid://d4g1v533oymme" path="res://scripts/stage.gd" id="1_vhmg7"]
 [ext_resource type="Texture2D" uid="uid://c8u75xegq6bdm" path="res://assets/Terrain/Terrain (16x16).png" id="2_kaxm4"]
 [ext_resource type="PackedScene" uid="uid://b7s7uum8aa6bh" path="res://scenes/prefabs/player.tscn" id="3_vhmg7"]
 [ext_resource type="PackedScene" uid="uid://dd3mdyb74fx27" path="res://scenes/prefabs/flag.tscn" id="4_rkiwu"]
@@ -304,6 +305,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_k45mu")
 
 [node name="Stage1" type="Node2D" unique_id=2121302286]
+script = ExtResource("1_vhmg7")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1787270687]
 offset_right = 640.0

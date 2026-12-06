@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 const SPEED := 160.0
@@ -5,11 +6,15 @@ const JUMP_VELOCITY := -310.0
 const DASH_SPEED := 380.0
 const WALL_SLIDE_SPEED := 45.0
 const WALL_JUMP_PUSH := 200.0
+const DEATH_DELAY := 0.6
+const DEFAULT_FALL_LIMIT := 400.0
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var jumps_left := 2
 var can_dash := true
 var is_dashing := false
+var is_dead := false
+var fall_limit := DEFAULT_FALL_LIMIT
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var dash_timer: Timer = $DashTimer
@@ -20,8 +25,13 @@ func _ready() -> void:
 	dash_timer.wait_time = 0.18
 	dash_timer.one_shot = true
 	dash_timer.timeout.connect(_on_dash_timeout)
+	var stage := owner as Stage
+	if stage:
+		fall_limit = stage.fall_limit
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
 	if is_dashing:
 		move_and_slide()
 		return
@@ -71,9 +81,20 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_update_animation(direction)
-	if global_position.y > 400.0:
-		get_tree().call_deferred("reload_current_scene")
-	
+	if global_position.y > fall_limit:
+		die()
+
+func die() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	is_dashing = false
+	dash_timer.stop()
+	velocity = Vector2.ZERO
+	sprite.play("hit")
+	await get_tree().create_timer(DEATH_DELAY).timeout
+	get_tree().reload_current_scene()
+
 func _on_dash_timeout() -> void:
 	is_dashing = false
 	velocity.x = 0
