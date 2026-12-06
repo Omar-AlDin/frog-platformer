@@ -304,7 +304,7 @@ texture = ExtResource("2_kaxm4")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_k45mu")
 
-[node name="Stage1" type="Node2D" unique_id=2121302286]
+[node name="Stage2" type="Node2D" unique_id=2121302286]
 script = ExtResource("1_vhmg7")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1787270687]
