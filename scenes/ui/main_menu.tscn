@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://pv2lb4i2kpxu"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_fe2o3"]
+[ext_resource type="Texture2D" uid="uid://c5q02pcjtacaw" path="res://assets/Background/Blue.png" id="2_1g8jr"]
+
+[node name="MainMenu" type="Control" unique_id=1231385579]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_fe2o3")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2106706573]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_1g8jr")
+stretch_mode = 1
+
+[node name="MainPanel" type="VBoxContainer" parent="." unique_id=1239443527]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="MainPanel" unique_id=406106647]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Frog Platformer"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="MainPanel" unique_id=1312936013]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Play"
+
+[node name="LevelsButton" type="Button" parent="MainPanel" unique_id=661784781]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Levels"
+
+[node name="QuitButton" type="Button" parent="MainPanel" unique_id=1320669390]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Quit"
+
+[node name="LevelPanel" type="VBoxContainer" parent="." unique_id=1820816091]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="LevelPanel" unique_id=1796763452]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Select Level"
+horizontal_alignment = 1
+
+[node name="LevelGrid" type="GridContainer" parent="LevelPanel" unique_id=1394457854]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="BackButton" type="Button" parent="LevelPanel" unique_id=141303665]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Back"

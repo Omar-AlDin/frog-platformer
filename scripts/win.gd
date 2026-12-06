@@ -4,6 +4,7 @@ extends Control
 
 @onready var restart_button: Button = %RestartButton
 @onready var quit_button: Button = %QuitButton
+@onready var menu_button: Button = %MenuButton
 @onready var stats_label: Label = %Stats
 
 func _ready() -> void:
@@ -15,6 +16,7 @@ func _ready() -> void:
 	]
 	restart_button.pressed.connect(_on_restart_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	menu_button.pressed.connect(GameManager.go_to_menu)
 	restart_button.grab_focus()
 
 func _on_restart_pressed() -> void:

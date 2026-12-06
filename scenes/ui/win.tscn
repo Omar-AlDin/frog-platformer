@@ -8,6 +8,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_g0awq")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1293285330]
@@ -45,6 +47,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Restart"
+
+[node name="MenuButton" type="Button" parent="Menu" unique_id=957978857]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Main Menu"
 
 [node name="QuitButton" type="Button" parent="Menu" unique_id=1768447500]
 unique_name_in_owner = true

@@ -8,6 +8,13 @@ signal level_changed(level_path: String)
 signal fruit_changed(total: int)
 signal deaths_changed(deaths: int)
 
+const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
+const STAGES: Array[String] = [
+	"res://scenes/stages/stage_1.tscn",
+	"res://scenes/stages/stage_2.tscn",
+	"res://scenes/stages/stage_3.tscn",
+]
+
 var current_level: String = ""
 var banked_fruit := 0
 var stage_fruit := 0
@@ -22,6 +29,15 @@ func start_level(level_path: String) -> void:
 	timing = true
 	stage_fruit = 0
 	fruit_changed.emit(get_fruit_count())
+
+## Starts a fresh run at STAGES[index].
+func start_game(index: int = 0) -> void:
+	reset()
+	get_tree().change_scene_to_file(STAGES[index])
+
+func go_to_menu() -> void:
+	reset()
+	get_tree().change_scene_to_file(MAIN_MENU)
 
 func collect_fruit() -> void:
 	stage_fruit += 1
