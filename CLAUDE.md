@@ -14,14 +14,17 @@ scripts/
   spike.gd             Area2D hazard; calls Player.die()
   stage.gd             Stage root (class_name Stage): exported fall_limit, camera_limits
   win.gd               You Win screen: Restart (first_stage path) and Quit
+  game_manager.gd      Autoload GameManager: current_level, fruit (banked on stage clear), deaths
+resources/
+  terrain_tileset.tres Shared 16x16 terrain TileSet used by every stage
 scenes/
   prefabs/             player, flag, fruit, spike (one prefab per gameplay object)
   stages/              stage_1 -> stage_2 -> stage_3 -> ui/win, chained through Flag.next_stage
   ui/win.tscn          You Win screen
 ```
 
-Stage scene layout (as of the first commit):
-`Stage1 (Node2D)` > `Background (TextureRect, 640x360)` > `TileMap` (16x16 tiles from `assets/Terrain/Terrain (16x16).png`), plus `Player`, `Flag`, `Fruit*` and `Spike*` instances as children of the root.
+Stage scene layout:
+`StageN (Node2D, stage.gd)` > `Background (TextureRect, 640x360)`, `Terrain (TileMapLayer, shared TileSet)`, then `Player`, `Flag`, `Fruit*`, `Spike*` instances. The player is found through the `"player"` group, never by node name.
 
 ## Input map (project.godot)
 
@@ -88,6 +91,6 @@ Run scene-editing scripts in **editor mode** so UIDs are kept:
 
 Without `-e`, `ResourceSaver.save()` drops every `uid="..."` from the saved `.tscn`. Load the scene with `instantiate(PackedScene.GEN_EDIT_STATE_MAIN)`, edit it, then `pack()` it back into the same loaded `PackedScene` and save. The exit code 255 and "RID leaked" lines on editor shutdown are harmless.
 
-## Known issues (remaining after Step 1)
+## Known issues (remaining after Step 2)
 
-The TileSet is duplicated in every stage; TileMap is deprecated; stage_2 and stage_3 roots are still named `Stage1`; flag/fruit use `body.name == "Player"`; all three stages have the same tile layout; `Fruit5` and `Fruit7` overlap at (382, 311).
+All three stages have the same tile layout (stage_2 and stage_3 still need designing in the editor); `Fruit5` and `Fruit7` overlap at (382, 311).
