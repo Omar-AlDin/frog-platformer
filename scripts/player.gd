@@ -90,6 +90,7 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	GameManager.register_death()
 	is_dashing = false
 	dash_timer.stop()
 	velocity = Vector2.ZERO

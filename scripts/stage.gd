@@ -5,3 +5,6 @@ extends Node2D
 @export var fall_limit: float = 400.0
 ## World-space rectangle the player camera may show.
 @export var camera_limits: Rect2i = Rect2i(0, 0, 640, 360)
+
+func _ready() -> void:
+	GameManager.start_level(scene_file_path)
