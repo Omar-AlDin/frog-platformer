@@ -17,6 +17,7 @@ A small 2D platformer made in **Godot 4.7** (GDScript, GL Compatibility renderer
 - 3 stages (one screen, two screens, three screens) chained by end flags, then a "You Win" screen with run stats
 - HUD: fruit counter, deaths, run timer
 - Checkpoints. After a death you respawn at the last one you touched.
+- Enemies (Mask Dude) that patrol and turn at walls and ledges. Touching one kills you; jump on its head to defeat it.
 - Hazards and gadgets: spikes, spinning saws (can patrol), trampolines, moving one-way platforms
 - Fruit "Collected" animation, hit animation on death
 - Retro sound effects and looping menu/stage music, synthesized by a script (see [audio/README.md](audio/README.md))
@@ -32,16 +33,28 @@ A small 2D platformer made in **Godot 4.7** (GDScript, GL Compatibility renderer
 
 ## Tests
 
-Headless tests live in `tests/`. They play through every stage, the menus, death and respawn, checkpoints, the traps and the HUD:
+Headless tests live in `tests/`. They play through every stage, the menus, death and respawn, checkpoints, enemies, the traps, audio and the HUD:
 
 ```powershell
 ./tests/run_tests.ps1 -Godot "C:\path\to\Godot_v4.7-stable_win64_console.exe"
 ```
 
+## Exporting (Windows)
+
+The project has a **Windows Desktop** export preset that builds a single `build/windows/FrogPlatformer.exe`.
+
+1. In the Godot editor: **Editor > Manage Export Templates > Download and Install** (once per Godot version).
+2. **Project > Export**, select **Windows Desktop**, then **Export Project**. Or from a terminal:
+
+```powershell
+mkdir build/windows -Force
+& "C:\path\to\Godot_v4.7-stable_win64_console.exe" --headless --path . --export-release "Windows Desktop" build/windows/FrogPlatformer.exe
+```
+
 ## Project layout
 
 ```
-scenes/prefabs/   player, fruit, flag, spike, checkpoint, saw, trampoline, moving_platform
+scenes/prefabs/   player, enemy, fruit, flag, spike, checkpoint, saw, trampoline, moving_platform
 scenes/stages/    stage_1..3 (Stage root + Background + Terrain TileMapLayer + HUD)
 scenes/ui/        main_menu, hud, win
 scripts/          one script per prefab/scene; autoloads game_manager.gd and audio_manager.gd
