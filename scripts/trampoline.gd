@@ -1,5 +1,5 @@
 extends Area2D
-## Bounces the player up when they land on it from above.
+## Bounces the player up when they land or walk onto it (not while rising).
 
 @export var bounce_velocity := 450.0
 
@@ -13,7 +13,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	var player := body as Player
-	if player.velocity.y < 0.0 or player.global_position.y > global_position.y:
+	if player.velocity.y < 0.0:
 		return
 	player.bounce(bounce_velocity)
 	AudioManager.play_sfx(&"bounce")
