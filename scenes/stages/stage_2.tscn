@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c7a82wcicmqep" path="res://scenes/prefabs/fruit.tscn" id="5_a8f7p"]
 [ext_resource type="PackedScene" uid="uid://c18tdglb481cc" path="res://scenes/stages/stage_3.tscn" id="5_kaxm4"]
 [ext_resource type="PackedScene" uid="uid://cfhojvdy4bdwy" path="res://scenes/prefabs/spike.tscn" id="6_roo8f"]
+[ext_resource type="PackedScene" uid="uid://bg581vf5u21t7" path="res://scenes/prefabs/enemy.tscn" id="8_8rshe"]
 [ext_resource type="PackedScene" uid="uid://t4ga06v0m36l" path="res://scenes/prefabs/trampoline.tscn" id="9_8rshe"]
 [ext_resource type="PackedScene" uid="uid://curheyvtjb3mx" path="res://scenes/ui/hud.tscn" id="9_rkiwu"]
 [ext_resource type="PackedScene" uid="uid://deirn82n70lrn" path="res://scenes/prefabs/checkpoint.tscn" id="10_jj6c3"]
@@ -38,31 +39,35 @@ next_stage = ExtResource("5_kaxm4")
 [node name="Fruit" parent="." unique_id=1128683913 instance=ExtResource("5_a8f7p")]
 position = Vector2(104, 264)
 
-[node name="Fruit2" parent="." unique_id=763427863 instance=ExtResource("5_a8f7p")]
+[node name="Fruit2" parent="." unique_id=1003191285 instance=ExtResource("5_a8f7p")]
 position = Vector2(136, 264)
 
-[node name="Fruit3" parent="." unique_id=1481692846 instance=ExtResource("5_a8f7p")]
+[node name="Fruit3" parent="." unique_id=516298547 instance=ExtResource("5_a8f7p")]
 position = Vector2(168, 264)
+
+[node name="Enemy" parent="." unique_id=960779766 instance=ExtResource("8_8rshe")]
+position = Vector2(184, 292)
+direction = -1
 
 [node name="Spike" parent="." unique_id=2016448103 instance=ExtResource("6_roo8f")]
 position = Vector2(360, 296)
 
-[node name="Spike2" parent="." unique_id=1386186477 instance=ExtResource("6_roo8f")]
+[node name="Spike2" parent="." unique_id=72082267 instance=ExtResource("6_roo8f")]
 position = Vector2(376, 296)
 
-[node name="Fruit4" parent="." unique_id=1043649596 instance=ExtResource("5_a8f7p")]
+[node name="Fruit4" parent="." unique_id=632374656 instance=ExtResource("5_a8f7p")]
 position = Vector2(360, 248)
 
-[node name="Fruit5" parent="." unique_id=864115627 instance=ExtResource("5_a8f7p")]
+[node name="Fruit5" parent="." unique_id=1697091590 instance=ExtResource("5_a8f7p")]
 position = Vector2(376, 248)
 
 [node name="Trampoline" parent="." unique_id=260238188 instance=ExtResource("9_8rshe")]
 position = Vector2(488, 258)
 
-[node name="Fruit6" parent="." unique_id=1128459468 instance=ExtResource("5_a8f7p")]
+[node name="Fruit6" parent="." unique_id=1878147953 instance=ExtResource("5_a8f7p")]
 position = Vector2(600, 152)
 
-[node name="Fruit7" parent="." unique_id=1081732972 instance=ExtResource("5_a8f7p")]
+[node name="Fruit7" parent="." unique_id=802628498 instance=ExtResource("5_a8f7p")]
 position = Vector2(616, 152)
 
 [node name="Checkpoint" parent="." unique_id=649306117 instance=ExtResource("10_jj6c3")]
@@ -72,22 +77,26 @@ position = Vector2(696, 272)
 position = Vector2(792, 280)
 travel = Vector2(112, 0)
 
-[node name="Fruit8" parent="." unique_id=1615559593 instance=ExtResource("5_a8f7p")]
+[node name="Fruit8" parent="." unique_id=42802874 instance=ExtResource("5_a8f7p")]
 position = Vector2(824, 232)
 
-[node name="Fruit9" parent="." unique_id=835177555 instance=ExtResource("5_a8f7p")]
+[node name="Fruit9" parent="." unique_id=656884434 instance=ExtResource("5_a8f7p")]
 position = Vector2(856, 232)
 
-[node name="Fruit10" parent="." unique_id=700974865 instance=ExtResource("5_a8f7p")]
+[node name="Fruit10" parent="." unique_id=1609672225 instance=ExtResource("5_a8f7p")]
 position = Vector2(888, 232)
 
-[node name="Spike3" parent="." unique_id=766913706 instance=ExtResource("6_roo8f")]
+[node name="Spike3" parent="." unique_id=50738775 instance=ExtResource("6_roo8f")]
 position = Vector2(1032, 296)
 
-[node name="Spike4" parent="." unique_id=1730184302 instance=ExtResource("6_roo8f")]
+[node name="Spike4" parent="." unique_id=1455004576 instance=ExtResource("6_roo8f")]
 position = Vector2(1048, 296)
 
-[node name="Fruit11" parent="." unique_id=887186194 instance=ExtResource("5_a8f7p")]
+[node name="Fruit11" parent="." unique_id=730910770 instance=ExtResource("5_a8f7p")]
 position = Vector2(1128, 232)
+
+[node name="Enemy2" parent="." unique_id=441231880 instance=ExtResource("8_8rshe")]
+position = Vector2(1240, 292)
+direction = -1
 
 [node name="HUD" parent="." unique_id=939598849 instance=ExtResource("9_rkiwu")]

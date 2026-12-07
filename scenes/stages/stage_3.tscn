@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cfhojvdy4bdwy" path="res://scenes/prefabs/spike.tscn" id="6_t43ag"]
 [ext_resource type="PackedScene" uid="uid://b582ogofy03ue" path="res://scenes/ui/win.tscn" id="6_vhn46"]
 [ext_resource type="PackedScene" uid="uid://duh81l8vldod7" path="res://scenes/prefabs/saw.tscn" id="8_eirv6"]
+[ext_resource type="PackedScene" uid="uid://bg581vf5u21t7" path="res://scenes/prefabs/enemy.tscn" id="8_qh206"]
 [ext_resource type="PackedScene" uid="uid://curheyvtjb3mx" path="res://scenes/ui/hud.tscn" id="9_msdmy"]
 [ext_resource type="PackedScene" uid="uid://b4jo1vdt8v0iu" path="res://scenes/prefabs/moving_platform.tscn" id="9_qh206"]
 [ext_resource type="PackedScene" uid="uid://deirn82n70lrn" path="res://scenes/prefabs/checkpoint.tscn" id="10_k071u"]
@@ -39,14 +40,18 @@ next_stage = ExtResource("6_vhn46")
 [node name="Fruit" parent="." unique_id=1128683913 instance=ExtResource("5_2eaks")]
 position = Vector2(104, 264)
 
-[node name="Fruit2" parent="." unique_id=475537824 instance=ExtResource("5_2eaks")]
+[node name="Fruit2" parent="." unique_id=1302155725 instance=ExtResource("5_2eaks")]
 position = Vector2(136, 264)
+
+[node name="Enemy" parent="." unique_id=960779766 instance=ExtResource("8_qh206")]
+position = Vector2(152, 292)
+direction = -1
 
 [node name="Saw" parent="." unique_id=1150708133 instance=ExtResource("8_eirv6")]
 position = Vector2(312, 304)
 seconds_one_way = 1.0
 
-[node name="Fruit3" parent="." unique_id=2078922794 instance=ExtResource("5_2eaks")]
+[node name="Fruit3" parent="." unique_id=895734183 instance=ExtResource("5_2eaks")]
 position = Vector2(312, 232)
 
 [node name="MovingPlatform" parent="." unique_id=554171368 instance=ExtResource("9_qh206")]
@@ -54,34 +59,34 @@ position = Vector2(392, 280)
 travel = Vector2(96, 0)
 seconds_one_way = 1.6
 
-[node name="MovingPlatform2" parent="." unique_id=446101161 instance=ExtResource("9_qh206")]
+[node name="MovingPlatform2" parent="." unique_id=1788572985 instance=ExtResource("9_qh206")]
 position = Vector2(552, 280)
 travel = Vector2(80, 0)
 seconds_one_way = 1.4
 
-[node name="Fruit4" parent="." unique_id=1052076569 instance=ExtResource("5_2eaks")]
+[node name="Fruit4" parent="." unique_id=1442244367 instance=ExtResource("5_2eaks")]
 position = Vector2(440, 216)
 
-[node name="Fruit5" parent="." unique_id=300105577 instance=ExtResource("5_2eaks")]
+[node name="Fruit5" parent="." unique_id=1125291473 instance=ExtResource("5_2eaks")]
 position = Vector2(584, 216)
 
 [node name="Checkpoint" parent="." unique_id=649306117 instance=ExtResource("10_k071u")]
 position = Vector2(712, 272)
 
-[node name="Saw2" parent="." unique_id=1063026350 instance=ExtResource("8_eirv6")]
+[node name="Saw2" parent="." unique_id=363314314 instance=ExtResource("8_eirv6")]
 position = Vector2(776, 302)
 travel = Vector2(128, 0)
 seconds_one_way = 1.5
 
-[node name="Saw3" parent="." unique_id=1925947538 instance=ExtResource("8_eirv6")]
+[node name="Saw3" parent="." unique_id=546500857 instance=ExtResource("8_eirv6")]
 position = Vector2(952, 176)
 travel = Vector2(0, 104)
 seconds_one_way = 1.0
 
-[node name="Fruit6" parent="." unique_id=274372551 instance=ExtResource("5_2eaks")]
+[node name="Fruit6" parent="." unique_id=1867735410 instance=ExtResource("5_2eaks")]
 position = Vector2(840, 232)
 
-[node name="Fruit7" parent="." unique_id=1211940125 instance=ExtResource("5_2eaks")]
+[node name="Fruit7" parent="." unique_id=1185132643 instance=ExtResource("5_2eaks")]
 position = Vector2(872, 232)
 
 [node name="Trampoline" parent="." unique_id=260238188 instance=ExtResource("11_e481a")]
@@ -90,51 +95,55 @@ position = Vector2(1032, 290)
 [node name="Spike" parent="." unique_id=2016448103 instance=ExtResource("6_t43ag")]
 position = Vector2(1208, 168)
 
-[node name="Spike2" parent="." unique_id=2010313386 instance=ExtResource("6_t43ag")]
+[node name="Spike2" parent="." unique_id=1094987515 instance=ExtResource("6_t43ag")]
 position = Vector2(1224, 168)
 
-[node name="Fruit8" parent="." unique_id=532948060 instance=ExtResource("5_2eaks")]
+[node name="Fruit8" parent="." unique_id=357682054 instance=ExtResource("5_2eaks")]
 position = Vector2(1160, 152)
 
-[node name="Fruit9" parent="." unique_id=1465218052 instance=ExtResource("5_2eaks")]
+[node name="Fruit9" parent="." unique_id=1319344434 instance=ExtResource("5_2eaks")]
 position = Vector2(1256, 152)
 
-[node name="Checkpoint2" parent="." unique_id=1711126712 instance=ExtResource("10_k071u")]
+[node name="Checkpoint2" parent="." unique_id=282432177 instance=ExtResource("10_k071u")]
 position = Vector2(1352, 272)
 
-[node name="Fruit10" parent="." unique_id=585563978 instance=ExtResource("5_2eaks")]
+[node name="Fruit10" parent="." unique_id=1639435390 instance=ExtResource("5_2eaks")]
 position = Vector2(1416, 264)
 
-[node name="Fruit11" parent="." unique_id=2003740076 instance=ExtResource("5_2eaks")]
+[node name="Fruit11" parent="." unique_id=1659015924 instance=ExtResource("5_2eaks")]
 position = Vector2(1448, 264)
 
-[node name="MovingPlatform3" parent="." unique_id=1452759490 instance=ExtResource("9_qh206")]
+[node name="Enemy2" parent="." unique_id=376216836 instance=ExtResource("8_qh206")]
+position = Vector2(1464, 292)
+direction = -1
+
+[node name="MovingPlatform3" parent="." unique_id=964988214 instance=ExtResource("9_qh206")]
 position = Vector2(1528, 280)
 travel = Vector2(0, -48)
 seconds_one_way = 1.5
 
-[node name="MovingPlatform4" parent="." unique_id=981608566 instance=ExtResource("9_qh206")]
+[node name="MovingPlatform4" parent="." unique_id=756699376 instance=ExtResource("9_qh206")]
 position = Vector2(1592, 248)
 travel = Vector2(48, 0)
 seconds_one_way = 1.2
 
-[node name="Saw4" parent="." unique_id=1813168535 instance=ExtResource("8_eirv6")]
+[node name="Saw4" parent="." unique_id=460230731 instance=ExtResource("8_eirv6")]
 position = Vector2(1576, 112)
 seconds_one_way = 1.0
 
-[node name="Fruit12" parent="." unique_id=1325591905 instance=ExtResource("5_2eaks")]
+[node name="Fruit12" parent="." unique_id=620196341 instance=ExtResource("5_2eaks")]
 position = Vector2(1608, 200)
 
-[node name="Fruit13" parent="." unique_id=353546834 instance=ExtResource("5_2eaks")]
+[node name="Fruit13" parent="." unique_id=154263556 instance=ExtResource("5_2eaks")]
 position = Vector2(1640, 200)
 
-[node name="Spike3" parent="." unique_id=1106161847 instance=ExtResource("6_t43ag")]
+[node name="Spike3" parent="." unique_id=705933154 instance=ExtResource("6_t43ag")]
 position = Vector2(1752, 264)
 
-[node name="Spike4" parent="." unique_id=1575214734 instance=ExtResource("6_t43ag")]
+[node name="Spike4" parent="." unique_id=785076077 instance=ExtResource("6_t43ag")]
 position = Vector2(1768, 264)
 
-[node name="Fruit14" parent="." unique_id=95777757 instance=ExtResource("5_2eaks")]
+[node name="Fruit14" parent="." unique_id=557049339 instance=ExtResource("5_2eaks")]
 position = Vector2(1800, 232)
 
 [node name="HUD" parent="." unique_id=939598849 instance=ExtResource("9_msdmy")]

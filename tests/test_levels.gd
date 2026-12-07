@@ -28,6 +28,10 @@ func _load(index: int) -> void:
 	root.get_node("GameManager").start_game(index)
 	await create_timer(0.3).timeout
 	_player = current_scene.get_node("Player")
+	# This test checks the jumps only; enemies are covered by test_enemy.
+	for n in current_scene.get_children():
+		if String(n.name).begins_with("Enemy"):
+			n.free()
 
 ## Puts the player standing at tile column x on ground whose top is row `top`.
 func _place(x: int, top: int) -> void:

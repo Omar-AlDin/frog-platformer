@@ -11,6 +11,7 @@ const ATTACK := 0.004
 const RELEASE := 0.012
 
 func _initialize() -> void:
+	seed(302)  # same noise every run, so re-running does not change the files
 	for dir in ["res://audio/sfx", "res://audio/music"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 
@@ -23,6 +24,7 @@ func _initialize() -> void:
 	_save("sfx/checkpoint", _arpeggio([72, 76, 79, 84], 0.07, "square", 0.22))
 	_save("sfx/flag", _cat([_arpeggio([72, 76, 79, 84, 79, 84], 0.08, "pulse", 0.25), _note(_freq(88), 0.35, "pulse", 0.25)]))
 	_save("sfx/bounce", _sweep(140.0, 760.0, 0.22, "triangle", 0.45))
+	_save("sfx/stomp", _cat([_sweep(700.0, 250.0, 0.08, "square", 0.30), _sweep(1500.0, 300.0, 0.10, "noise", 0.20)]))
 	_save("sfx/click", _note(1100.0, 0.035, "square", 0.18))
 
 	_save("music/stage", _song(STAGE_MELODY, STAGE_BASS, 0.2, "pulse"))

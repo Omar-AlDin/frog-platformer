@@ -6,7 +6,7 @@ extends SceneTree
 ##
 ## Keeps each stage's root, Background, Terrain, Player, Flag (and its
 ## next_stage) and HUD nodes; replaces all tiles and all Fruit/Spike/Saw/
-## Trampoline/MovingPlatform/Checkpoint instances. Coordinates are in tiles
+## Trampoline/MovingPlatform/Checkpoint/Enemy instances. Coordinates are in tiles
 ## (16 px); row 0 is the top border and the map is 23 rows tall.
 
 const TILE := 16
@@ -19,8 +19,9 @@ const PREFABS := {
 	"trampoline": "res://scenes/prefabs/trampoline.tscn",
 	"platform": "res://scenes/prefabs/moving_platform.tscn",
 	"checkpoint": "res://scenes/prefabs/checkpoint.tscn",
+	"enemy": "res://scenes/prefabs/enemy.tscn",
 }
-const REPLACED_PREFIXES: Array[String] = ["Fruit", "Spike", "Saw", "Trampoline", "MovingPlatform", "Checkpoint"]
+const REPLACED_PREFIXES: Array[String] = ["Fruit", "Spike", "Saw", "Trampoline", "MovingPlatform", "Checkpoint", "Enemy"]
 
 ## Ground themes: top-left atlas coords of a 3x3 block, plus border pieces.
 const THEMES := {
@@ -41,6 +42,7 @@ func _stage_2() -> Dictionary:
 	var L := _level(80, "autumn", "res://assets/Background/Yellow.png")
 	_ground(L, 1, 14, 19)                      # start
 	_fruit_row(L, [6, 8, 10], 16)
+	_enemy(L, 11, 19, -1)                     # first enemy: jump over or stomp
 	_ground(L, 18, 26, 19)                     # 3-tile gap, then spikes
 	_spikes(L, [22, 23], 19)
 	_fruit_row(L, [22, 23], 15)
@@ -56,6 +58,7 @@ func _stage_2() -> Dictionary:
 	_spikes(L, [64, 65], 19)
 	_ground(L, 68, 72, 17)
 	_fruit_row(L, [70], 14)
+	_enemy(L, 77, 19, -1)                     # guards the flag
 	L.player = _on_top(3, 19, 12)
 	L.flag = _on_top(75, 19, 32)
 	return L
@@ -65,6 +68,7 @@ func _stage_3() -> Dictionary:
 	var L := _level(120, "pink", "res://assets/Background/Purple.png")
 	_ground(L, 1, 10, 19)                      # start
 	_fruit_row(L, [6, 8], 16)
+	_enemy(L, 9, 19, -1)
 	_ground(L, 15, 22, 19)                     # 4-tile gap, half-buried saw
 	_saw(L, Vector2(19 * TILE + 8, 19 * TILE), Vector2.ZERO, 1.0)
 	_fruit_row(L, [19], 14)
@@ -84,6 +88,7 @@ func _stage_3() -> Dictionary:
 	_ground(L, 81, 92, 19)                     # checkpoint 2
 	_checkpoint(L, 84, 19)
 	_fruit_row(L, [88, 90], 16)
+	_enemy(L, 91, 19, -1)
 	_platform(L, 95, 17, Vector2(0, -48), 1.5) # final pit
 	_platform(L, 99, 15, Vector2(48, 0), 1.2)
 	_saw(L, Vector2(98 * TILE + 8, 7 * TILE), Vector2.ZERO, 1.0)
@@ -125,6 +130,10 @@ func _trampoline(L: Dictionary, x: int, top: int) -> void:
 
 func _checkpoint(L: Dictionary, x: int, top: int) -> void:
 	L.things.append({"kind": "checkpoint", "pos": _on_top(x, top, 32)})
+
+## A walking enemy; dir 1 starts walking right, -1 left.
+func _enemy(L: Dictionary, x: int, top: int, dir: int) -> void:
+	L.things.append({"kind": "enemy", "pos": _on_top(x, top, 12), "props": {"direction": dir}})
 
 func _platform(L: Dictionary, x: int, row: int, travel: Vector2, seconds: float) -> void:
 	L.things.append({"kind": "platform", "pos": Vector2(x * TILE + 8, row * TILE + 8),
@@ -182,7 +191,7 @@ func _build(path: String, L: Dictionary) -> void:
 
 func _node_name(kind: String, n: int) -> String:
 	var base: String = {"fruit": "Fruit", "spike": "Spike", "saw": "Saw", "trampoline": "Trampoline",
-		"platform": "MovingPlatform", "checkpoint": "Checkpoint"}[kind]
+		"platform": "MovingPlatform", "checkpoint": "Checkpoint", "enemy": "Enemy"}[kind]
 	return base if n == 1 else "%s%d" % [base, n]
 
 func _paint(layer: TileMapLayer, L: Dictionary) -> void:

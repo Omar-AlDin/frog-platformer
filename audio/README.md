@@ -25,6 +25,7 @@ code changes are needed.
 | `checkpoint`  | Checkpoint flag raised                |
 | `flag`        | Stage cleared                         |
 | `bounce`      | Trampoline                            |
+| `stomp`       | Enemy defeated by jumping on it       |
 | `click`       | Menu button pressed                   |
 
 ## Music: `audio/music/<name>.<ext>`
