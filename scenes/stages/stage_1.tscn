@@ -46,9 +46,6 @@ position = Vector2(183, 120)
 [node name="Fruit5" parent="." unique_id=1478700249 instance=ExtResource("5_1tge3")]
 position = Vector2(382, 311)
 
-[node name="Fruit7" parent="." unique_id=826186795 instance=ExtResource("5_1tge3")]
-position = Vector2(382, 311)
-
 [node name="Fruit6" parent="." unique_id=240445099 instance=ExtResource("5_1tge3")]
 position = Vector2(491, 263)
 
