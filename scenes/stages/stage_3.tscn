@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b7s7uum8aa6bh" path="res://scenes/prefabs/player.tscn" id="3_vhn46"]
 [ext_resource type="PackedScene" uid="uid://dd3mdyb74fx27" path="res://scenes/prefabs/flag.tscn" id="4_msdmy"]
 [ext_resource type="PackedScene" uid="uid://c7a82wcicmqep" path="res://scenes/prefabs/fruit.tscn" id="5_2eaks"]
+[ext_resource type="PackedScene" uid="uid://b7po7lubomo58" path="res://scenes/stages/stage_4.tscn" id="5_geiyi"]
 [ext_resource type="PackedScene" uid="uid://cfhojvdy4bdwy" path="res://scenes/prefabs/spike.tscn" id="6_t43ag"]
 [ext_resource type="PackedScene" uid="uid://b582ogofy03ue" path="res://scenes/ui/win.tscn" id="6_vhn46"]
 [ext_resource type="PackedScene" uid="uid://duh81l8vldod7" path="res://scenes/prefabs/saw.tscn" id="8_eirv6"]
