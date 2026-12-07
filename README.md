@@ -19,7 +19,7 @@ A small 2D platformer made in **Godot 4.7** (GDScript, GL Compatibility renderer
 - Checkpoints. After a death you respawn at the last one you touched.
 - Hazards and gadgets: spikes, spinning saws (can patrol), trampolines, moving one-way platforms
 - Fruit "Collected" animation, hit animation on death
-- Audio hooks. Drop sound files into `audio/` (see [audio/README.md](audio/README.md)).
+- Retro sound effects and looping menu/stage music, synthesized by a script (see [audio/README.md](audio/README.md))
 
 ## Running
 
@@ -46,9 +46,9 @@ scenes/stages/    stage_1..3 (Stage root + Background + Terrain TileMapLayer + H
 scenes/ui/        main_menu, hud, win
 scripts/          one script per prefab/scene; autoloads game_manager.gd and audio_manager.gd
 resources/        terrain_tileset.tres (shared by every stage)
-audio/            optional sfx/ and music/ (empty, see audio/README.md)
+audio/            sfx/ and music/ .wav files (see audio/README.md)
 tests/            headless test scripts and run_tests.ps1
-tools/            build_levels.gd: generates the stage_2 and stage_3 layouts
+tools/            build_levels.gd (stage_2/3 layouts), make_sounds.gd (all sounds)
 assets/           Pixel Adventure art (unchanged)
 ```
 

@@ -27,6 +27,8 @@ func _ready() -> void:
 		_pool.append(player)
 	_music = AudioStreamPlayer.new()
 	add_child(_music)
+	# Loop music here so files need no Loop import setting (stop() does not emit finished).
+	_music.finished.connect(_music.play)
 
 ## Plays a one-shot sound. Unknown names are ignored.
 func play_sfx(sound: StringName, pitch_variation: float = 0.0) -> void:

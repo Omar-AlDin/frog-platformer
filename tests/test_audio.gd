@@ -30,5 +30,24 @@ func _run() -> void:
 		if p is AudioStreamPlayer and p.stream == gen:
 			playing = true
 	_check(playing, "a registered sound is played by the pool")
+
+	# Every sound named in audio/README.md ships and loads.
+	var missing: Array[String] = []
+	for s in ["jump", "double_jump", "wall_jump", "dash", "hit", "fruit", "checkpoint", "flag", "bounce", "click"]:
+		if am._find(StringName(s), am.SFX_DIR) == null:
+			missing.append(s)
+	for m in ["menu", "stage"]:
+		if am._find(StringName(m), am.MUSIC_DIR) == null:
+			missing.append("music/" + m)
+	_check(missing.is_empty(), "all sounds load (missing: %s)" % [missing])
+
+	# Music restarts by itself when the track ends.
+	am.play_music(&"menu")
+	var music: AudioStreamPlayer = am._music
+	_check(music.playing, "menu music plays")
+	music.stop()
+	music.finished.emit()
+	_check(music.playing, "music loops when it finishes")
+	am.stop_music()
 	print("FAILS: ", _fails)
 	quit(_fails)
