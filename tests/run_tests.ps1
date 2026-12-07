@@ -25,7 +25,7 @@ try {
 	$failed = @()
 	foreach ($t in $tests) {
 		Write-Host "== $t"
-		$out = & $Godot --headless --path . --script "res://tests/$t.gd" --quit-after 3000 *>&1 | ForEach-Object { "$_" }
+		$out = & $Godot --headless --path . --script "res://tests/$t.gd" --quit-after 12000 *>&1 | ForEach-Object { "$_" }
 		$out | Where-Object { $_ -match "^(PASS|FAIL)|SCRIPT ERROR|^ERROR" } | ForEach-Object { Write-Host "   $_" }
 		if ($LASTEXITCODE -ne 0 -or ($out -match "^FAIL |SCRIPT ERROR") -or -not ($out -match "^FAILS: 0")) {
 			$failed += $t

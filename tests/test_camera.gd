@@ -19,6 +19,6 @@ func _run() -> void:
 		_check(cam.is_current(), path + " camera is current")
 		_check(cam.limit_right == limits.end.x and cam.limit_bottom == limits.end.y, path + " camera limits match stage")
 		var center := cam.get_screen_center_position()
-		_check(center == Vector2(320, 180), path + " single-screen stage stays centred (got %s)" % center)
+		_check(center == Vector2(320, 180), path + " camera starts on the first screen (got %s)" % center)
 	print("FAILS: ", _fails)
 	quit(_fails)
