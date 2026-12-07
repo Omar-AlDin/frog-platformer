@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c5aoiqhg0evv3" path="res://scripts/player.gd" id="1_6v0jn"]
 [ext_resource type="Texture2D" uid="uid://bxy5xmi1v2kmf" path="res://assets/Main Characters/Ninja Frog/Double Jump (32x32).png" id="2_r053x"]
 [ext_resource type="Texture2D" uid="uid://cit6fxpr5eowa" path="res://assets/Main Characters/Ninja Frog/Fall (32x32).png" id="3_jybep"]
+[ext_resource type="Texture2D" uid="uid://w2d8fk1no3k4" path="res://assets/Main Characters/Ninja Frog/Hit (32x32).png" id="4_r053x"]
 [ext_resource type="Texture2D" uid="uid://cilsnkngtsimn" path="res://assets/Main Characters/Ninja Frog/Jump (32x32).png" id="5_50rl7"]
 [ext_resource type="Texture2D" uid="uid://dsfwdxun2370y" path="res://assets/Main Characters/Ninja Frog/Run (32x32).png" id="6_oqq3r"]
 [ext_resource type="Texture2D" uid="uid://ck3saeirfxt6l" path="res://assets/Main Characters/Ninja Frog/Wall Jump (32x32).png" id="7_lagtt"]
@@ -35,6 +36,34 @@ region = Rect2(160, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_1a8bf"]
 atlas = ExtResource("3_jybep")
 region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvj06"]
+atlas = ExtResource("4_r053x")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uioab"]
+atlas = ExtResource("4_r053x")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn220"]
+atlas = ExtResource("4_r053x")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5e7j"]
+atlas = ExtResource("4_r053x")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0cg1t"]
+atlas = ExtResource("4_r053x")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3psr"]
+atlas = ExtResource("4_r053x")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyryb"]
+atlas = ExtResource("4_r053x")
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tou0u"]
 atlas = ExtResource("1_06qtw")
@@ -187,6 +216,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_lvj06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uioab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sn220")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5e7j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0cg1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3psr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyryb")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_tou0u")
 }, {
 "duration": 1.0,
@@ -296,7 +351,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mq8aq"]
 size = Vector2(16, 22)
 
-[node name="Player" type="CharacterBody2D" unique_id=165640317]
+[node name="Player" type="CharacterBody2D" unique_id=165640317 groups=["player"]]
 script = ExtResource("1_6v0jn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=957014915]
@@ -311,3 +366,7 @@ shape = SubResource("RectangleShape2D_mq8aq")
 [node name="DashTimer" type="Timer" parent="." unique_id=1296947131]
 wait_time = 0.18
 one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=70511732]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

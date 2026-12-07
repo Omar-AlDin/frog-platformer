@@ -1,7 +1,32 @@
 [gd_scene format=3 uid="uid://c7a82wcicmqep"]
 
 [ext_resource type="Script" uid="uid://bywdvmp0nkkf2" path="res://scripts/fruit.gd" id="1_ov22o"]
+[ext_resource type="Texture2D" uid="uid://dvv8ujdybhank" path="res://assets/Items/Fruits/Collected.png" id="2_8f14t"]
 [ext_resource type="Texture2D" uid="uid://bxedfl1yvat1i" path="res://assets/Items/Fruits/Apple.png" id="2_78bla"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_maio1"]
+atlas = ExtResource("2_8f14t")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v12wq"]
+atlas = ExtResource("2_8f14t")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5wvl"]
+atlas = ExtResource("2_8f14t")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30e0i"]
+atlas = ExtResource("2_8f14t")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4euw"]
+atlas = ExtResource("2_8f14t")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f71hs"]
+atlas = ExtResource("2_8f14t")
+region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8f14t"]
 atlas = ExtResource("2_78bla")
@@ -73,6 +98,29 @@ region = Rect2(512, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fjuai"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_maio1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v12wq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5wvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30e0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4euw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f71hs")
+}],
+"loop": 0,
+"name": &"collected",
+"speed": 20.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8f14t")

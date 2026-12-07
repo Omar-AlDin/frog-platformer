@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="frog-platformer"
-run/main_scene="uid://bjgqnbs400x3u"
+run/main_scene="uid://pv2lb4i2kpxu"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*res://scripts/game_manager.gd"
+AudioManager="*res://scripts/audio_manager.gd"
 
 [display]
 

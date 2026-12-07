@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b582ogofy03ue"]
+
+[ext_resource type="Script" uid="uid://b4v0w2u5ey6td" path="res://scripts/win.gd" id="1_g0awq"]
+[ext_resource type="Texture2D" uid="uid://cijpb77itda7g" path="res://assets/Background/Gray.png" id="2_eus8b"]
+
+[node name="Win" type="Control" unique_id=2127565866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g0awq")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1293285330]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_eus8b")
+stretch_mode = 1
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1665200975]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Menu" unique_id=1085613556]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "You Win!"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Menu" unique_id=2137546206]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fruit 0   Deaths 0   Time 0:00.0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Menu" unique_id=2001761336]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Restart"
+
+[node name="MenuButton" type="Button" parent="Menu" unique_id=957978857]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="Menu" unique_id=1768447500]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Quit"
