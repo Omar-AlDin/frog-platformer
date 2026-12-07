@@ -14,7 +14,7 @@ A small 2D platformer made in **Godot 4.7** (GDScript, GL Compatibility renderer
 ## Features
 
 - Main menu with level select
-- 3 stages chained by end flags, then a "You Win" screen with run stats
+- 3 stages (one screen, two screens, three screens) chained by end flags, then a "You Win" screen with run stats
 - HUD: fruit counter, deaths, run timer
 - Checkpoints. After a death you respawn at the last one you touched.
 - Hazards and gadgets: spikes, spinning saws (can patrol), trampolines, moving one-way platforms
@@ -48,10 +48,13 @@ scripts/          one script per prefab/scene; autoloads game_manager.gd and aud
 resources/        terrain_tileset.tres (shared by every stage)
 audio/            optional sfx/ and music/ (empty, see audio/README.md)
 tests/            headless test scripts and run_tests.ps1
+tools/            build_levels.gd: generates the stage_2 and stage_3 layouts
 assets/           Pixel Adventure art (unchanged)
 ```
 
 ## Adding a stage
+
+stage_2 and stage_3 are built by `tools/build_levels.gd`; to change them, edit that script and run it (see its header). For a new hand-made stage:
 
 1. Duplicate a stage scene in `scenes/stages/`, rename the root node, and paint the `Terrain` layer.
 2. Set `fall_limit` and `camera_limits` on the root node in the Inspector.
