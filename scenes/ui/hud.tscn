@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://curheyvtjb3mx"]
 
-[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hqnrr"]
+[ext_resource type="Script" uid="uid://b8vfv4kdf4sum" path="res://scripts/hud.gd" id="1_hqnrr"]
 [ext_resource type="Texture2D" uid="uid://bxedfl1yvat1i" path="res://assets/Items/Fruits/Apple.png" id="2_bo48s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8qguk"]

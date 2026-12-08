@@ -13,6 +13,8 @@ const STAGES: Array[String] = [
 	"res://scenes/stages/stage_1.tscn",
 	"res://scenes/stages/stage_2.tscn",
 	"res://scenes/stages/stage_3.tscn",
+		"res://scenes/stages/stage_4.tscn"
+
 ]
 
 var current_level: String = ""
